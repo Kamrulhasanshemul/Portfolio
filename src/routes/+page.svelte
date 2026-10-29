@@ -190,17 +190,24 @@
 </script>
 
 <svelte:head>
-	<title>Data Analyst Portfolio | Turning Data Into Insights</title>
+	<title>{pageContent?.hero?.name || 'Portfolio'} | {pageContent?.hero?.role || 'Data Analyst'}</title>
 	<meta
 		name="description"
-		content="Professional data analyst specializing in machine learning, business intelligence, and data visualization. Transforming complex data into actionable business insights."
+		content={pageContent?.hero?.description || "Professional data analyst specializing in machine learning, business intelligence, and data visualization. Transforming complex data into actionable business insights."}
 	/>
+	<meta property="og:title" content="{pageContent?.hero?.name || 'Portfolio'} - {pageContent?.hero?.role || 'Data Analyst'}" />
+	<meta property="og:description" content={pageContent?.hero?.description || ''} />
+	<meta property="og:type" content="website" />
+	{#if pageContent?.hero?.profileImage}
+		<meta property="og:image" content={pageContent.hero.profileImage} />
+	{/if}
+	<meta name="twitter:card" content="summary_large_image" />
 </svelte:head>
 
 {#if pageContent}
 	<!-- Navigation -->
 	<nav
-		class="fixed top-0 z-50 w-full border-b border-gray-200 bg-white/90 backdrop-blur-md transition-all duration-300"
+		class="fixed top-0 z-50 w-full border-b border-gray-200 bg-white/90 backdrop-blur-md transition-all duration-300 {showScrollTop ? 'shadow-sm' : ''}"
 	>
 		<div class="container mx-auto px-4 py-4">
 			<div class="flex items-center justify-between">
@@ -261,7 +268,7 @@
 					<a
 						href="/api/resume/download"
 						download
-						class="hidden inline-flex h-9 items-center justify-center rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white shadow transition-colors hover:bg-blue-700 focus-visible:ring-1 focus-visible:ring-gray-950 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50 sm:flex"
+						class="hidden sm:inline-flex h-9 items-center justify-center rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white shadow transition-colors hover:bg-blue-700 focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50"
 					>
 						<Download class="mr-2 h-4 w-4" />
 						Resume
@@ -427,8 +434,9 @@
 						<div class="absolute -inset-4 rounded-full bg-gray-100/50"></div>
 						<img
 							src={pageContent.hero.profileImage}
-							alt="Professional headshot"
-							class="relative h-[400px] w-[400px] rounded-full object-cover shadow-2xl ring-4 ring-white"
+							alt="{pageContent.hero.name || 'Professional'} headshot"
+							loading="eager"
+							class="relative h-[300px] w-[300px] rounded-full object-cover shadow-2xl ring-4 ring-white md:h-[400px] md:w-[400px]"
 							onerror={(e) => {
 								const target = e.target as HTMLImageElement;
 								target.src =
@@ -759,7 +767,8 @@
 										type="text"
 										placeholder="Your Name"
 										name="name"
-										class="w-full rounded-lg border border-gray-200 px-4 py-3 focus:ring-2 focus:ring-blue-500 focus:outline-none"
+										required
+										class="w-full rounded-lg border border-gray-200 bg-white px-4 py-3 focus:ring-2 focus:ring-blue-500 focus:outline-none"
 									/>
 								</div>
 								<div>
@@ -767,7 +776,8 @@
 										type="email"
 										placeholder="Your Email"
 										name="email"
-										class="w-full rounded-lg border border-gray-200 px-4 py-3 focus:ring-2 focus:ring-blue-500 focus:outline-none"
+										required
+										class="w-full rounded-lg border border-gray-200 bg-white px-4 py-3 focus:ring-2 focus:ring-blue-500 focus:outline-none"
 									/>
 								</div>
 								<div>
@@ -775,7 +785,8 @@
 										placeholder="Your Message"
 										rows="4"
 										name="message"
-										class="w-full rounded-lg border border-gray-200 px-4 py-3 focus:ring-2 focus:ring-blue-500 focus:outline-none"
+										required
+										class="w-full rounded-lg border border-gray-200 bg-white px-4 py-3 focus:ring-2 focus:ring-blue-500 focus:outline-none"
 									></textarea>
 								</div>
 								<Button type="submit" class="w-full bg-blue-600 py-3 text-white hover:bg-blue-700">
@@ -871,28 +882,5 @@
 			opacity: 1;
 			transform: translateY(0);
 		}
-	}
-
-	/* Smooth scrolling */
-	:global(html) {
-		scroll-behavior: smooth;
-	}
-
-	/* Custom scrollbar */
-	:global(::-webkit-scrollbar) {
-		width: 8px;
-	}
-
-	:global(::-webkit-scrollbar-track) {
-		background: #f1f1f1;
-	}
-
-	:global(::-webkit-scrollbar-thumb) {
-		background: #c1c1c1;
-		border-radius: 4px;
-	}
-
-	:global(::-webkit-scrollbar-thumb:hover) {
-		background: #a8a8a8;
 	}
 </style>

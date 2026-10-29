@@ -204,23 +204,21 @@ WHERE NOT EXISTS (SELECT 1 FROM portfolio_content);
 -- 4. SECURITY & PERMISSIONS
 -- =============================================================================
 
--- Enable Row Level Security (RLS) if needed for production
--- Uncomment the following lines if you want to enable RLS:
+-- Enable Row Level Security (RLS)
+ALTER TABLE portfolio_content ENABLE ROW LEVEL SECURITY;
+ALTER TABLE admin_users ENABLE ROW LEVEL SECURITY;
 
--- ALTER TABLE portfolio_content ENABLE ROW LEVEL SECURITY;
--- ALTER TABLE admin_users ENABLE ROW LEVEL SECURITY;
+-- portfolio_content: Public can read, only service_role can modify
+CREATE POLICY "Public read portfolio content" ON portfolio_content
+    FOR SELECT USING (true);
 
--- Create policies for public read access to portfolio content
--- CREATE POLICY "Public read access" ON portfolio_content FOR SELECT USING (true);
+-- admin_users: Strict lockdown (NO anon access).
+-- Only backend service_role key can access this table.
+-- Do NOT create any policies for anon or public. RLS will deny all public/anon requests.
 
--- Create policies for authenticated admin access
--- CREATE POLICY "Admin full access" ON portfolio_content FOR ALL USING (auth.role() = 'authenticated');
--- CREATE POLICY "Admin users access" ON admin_users FOR ALL USING (auth.role() = 'authenticated');
-
--- Grant necessary permissions
--- GRANT ALL ON portfolio_content TO authenticated;
--- GRANT SELECT ON portfolio_content TO anon;
--- GRANT ALL ON admin_users TO authenticated;
+-- Revoke direct permissions from anon and authenticated on sensitive tables
+REVOKE ALL ON admin_users FROM anon, authenticated;
+GRANT SELECT ON portfolio_content TO anon, authenticated;
 
 -- =============================================================================
 -- 5. UTILITY FUNCTIONS

@@ -8,6 +8,8 @@
 	let { data } = $props();
 	const { post, relatedPosts } = $derived(data);
 
+	let linkCopied = $state(false);
+
 	function formatDate(dateString: string) {
 		return new Date(dateString).toLocaleDateString('en-US', {
 			year: 'numeric',
@@ -35,8 +37,8 @@
 
 	function copyLink() {
 		navigator.clipboard.writeText(window.location.href);
-		// You could add a toast notification here
-		alert('Link copied to clipboard!');
+		linkCopied = true;
+		setTimeout(() => { linkCopied = false; }, 2000);
 	}
 
 	function getCategoryColor(category: string) {
@@ -99,7 +101,7 @@
 	<!-- Header Navigation -->
 	<div class="border-b border-gray-200 bg-white">
 		<div class="container mx-auto px-4 py-6">
-			<Button variant="ghost" onclick={() => history.back()}>
+			<Button variant="ghost" onclick={() => window.location.href = '/blog'}>
 				<ArrowLeft size={16} class="mr-2" />
 				Back to Blog
 			</Button>
@@ -172,7 +174,11 @@
 							<Linkedin size={16} />
 						</Button>
 						<Button variant="outline" size="sm" onclick={copyLink}>
-							<Link size={16} />
+							{#if linkCopied}
+								<span class="text-green-600 text-xs">✓ Copied</span>
+							{:else}
+								<Link size={16} />
+							{/if}
 						</Button>
 					</div>
 				</div>
@@ -364,13 +370,5 @@
 	:global(.prose strong) {
 		font-weight: 600;
 		color: #111827;
-	}
-
-	.line-clamp-2 {
-		display: -webkit-box;
-		-webkit-line-clamp: 2;
-		-webkit-box-orient: vertical;
-		overflow: hidden;
-		line-clamp: 2;
 	}
 </style>

@@ -1,7 +1,7 @@
 import { error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { supabaseAdmin } from '$lib/server/supabase';
-import { ContentService } from '$lib/supabase';
+import { ServerContentService as ContentService } from '$lib/server/content';
 
 export const GET: RequestHandler = async () => {
 	try {

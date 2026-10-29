@@ -14,6 +14,7 @@ CREATE TABLE IF NOT EXISTS project_details (
     technologies JSONB DEFAULT '[]'::jsonb,
     category VARCHAR(50) NOT NULL CHECK (category IN ('web-app', 'mobile-app', 'data-analytics', 'api', 'saas', 'other')),
     status VARCHAR(20) DEFAULT 'published' CHECK (status IN ('draft', 'published', 'archived')),
+    is_featured BOOLEAN DEFAULT FALSE,
     
     -- Links and External Resources
     github_url TEXT,
@@ -51,6 +52,7 @@ CREATE INDEX IF NOT EXISTS idx_project_details_status ON project_details(status)
 CREATE INDEX IF NOT EXISTS idx_project_details_category ON project_details(category);
 CREATE INDEX IF NOT EXISTS idx_project_details_slug ON project_details(slug);
 CREATE INDEX IF NOT EXISTS idx_project_details_project_date ON project_details(project_date DESC);
+CREATE INDEX IF NOT EXISTS idx_project_details_is_featured ON project_details(is_featured);
 
 -- Function to automatically update updated_at
 CREATE OR REPLACE FUNCTION update_project_details_updated_at()

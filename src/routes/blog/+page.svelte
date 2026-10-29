@@ -99,6 +99,11 @@
 	<section class="border-b border-gray-200 bg-white">
 		<div class="container mx-auto px-4 py-16">
 			<div class="mx-auto max-w-4xl text-center">
+				<div class="mb-6">
+					<a href="/" class="inline-flex items-center gap-1 text-sm text-blue-600 transition-colors hover:text-blue-800">
+						← Back to Portfolio
+					</a>
+				</div>
 				<h1 class="mb-4 text-4xl font-bold text-gray-900 md:text-5xl">Blog</h1>
 				<p class="mb-8 text-xl text-gray-600">
 					Insights on development, data analytics, and the journey of building great software
@@ -298,20 +303,3 @@
 	{/if}
 </main>
 
-<style>
-	.line-clamp-2 {
-		display: -webkit-box;
-		-webkit-line-clamp: 2;
-		-webkit-box-orient: vertical;
-		overflow: hidden;
-		line-clamp: 2;
-	}
-
-	.line-clamp-3 {
-		display: -webkit-box;
-		-webkit-line-clamp: 3;
-		-webkit-box-orient: vertical;
-		overflow: hidden;
-		line-clamp: 3;
-	}
-</style>

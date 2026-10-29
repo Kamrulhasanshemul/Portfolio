@@ -82,7 +82,7 @@ export const actions: Actions = {
 			category,
 			status,
 			project_date: project_date || null,
-			// is_featured, // TEMPORARILY DISABLED: Database column missing in user environment
+			is_featured,
 			featured_image,
 			live_demo_url,
 			github_url,

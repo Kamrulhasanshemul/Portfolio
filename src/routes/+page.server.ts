@@ -1,5 +1,6 @@
 import type { PageServerLoad } from './$types';
-import { ContentService, supabase } from '$lib/supabase';
+import { ServerContentService as ContentService } from '$lib/server/content';
+import { supabaseAdmin as supabase } from '$lib/server/supabase';
 import { normalizeContent } from '$lib/default-content';
 import { error } from '@sveltejs/kit';
 
